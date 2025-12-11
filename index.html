@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Para mi novia 💖</title>
+<style>
+    body {
+        background: linear-gradient(135deg, #ff9ecb, #ffe3ef);
+        font-family: 'Arial', sans-serif;
+        text-align: center;
+        padding-top: 60px;
+        animation: fadeIn 2s ease;
+    }
+
+    h1 {
+        font-size: 40px;
+        color: #ff156f;
+        text-shadow: 0 0 10px white;
+        animation: aparecer 2.5s ease;
+    }
+
+    @keyframes aparecer {
+        from { opacity: 0; transform: translateY(-20px); }
+        to { opacity: 1; transform: translateY(0); }
+    }
+
+    .boton {
+        padding: 15px 25px;
+        margin: 15px;
+        font-size: 22px;
+        background: #ff4f9f;
+        color: white;
+        border: none;
+        border-radius: 15px;
+        cursor: pointer;
+        transition: 0.3s;
+        box-shadow: 0 5px 10px rgba(0,0,0,0.2);
+    }
+
+    .boton:hover {
+        transform: scale(1.1);
+        background: #ff2d8b;
+    }
+
+    #mensaje {
+        margin-top: 40px;
+        font-size: 30px;
+        color: #d10063;
+        font-weight: bold;
+        display: none;
+        animation: latido 1.2s infinite;
+    }
+
+    @keyframes latido {
+        0% { transform: scale(1); }
+        50% { transform: scale(1.2); }
+        100% { transform: scale(1); }
+    }
+
+    /* Globitos */
+    .corazon {
+        position: fixed;
+        font-size: 25px;
+        color: #ff0066;
+        animation: subir 4s linear infinite;
+        left: calc(10% + 80% * var(--pos));
+        bottom: -50px;
+    }
+
+    @keyframes subir {
+        0% { transform: translateY(0); opacity: 1; }
+        100% { transform: translateY(-120vh); opacity: 0; }
+    }
+</style>
+</head>
+<body>
+
+<h1>Para vos, mi amor 💗</h1>
+
+<button class="boton" onclick="mostrar('Te amo con todo mi corazón ❤️')">Tocá acá</button>
+<button class="boton" onclick="mostrar('Sos la persona más especial de mi vida 💕')">Otro botón</button>
+<button class="boton" onclick="mostrar('Quiero toda una vida con vos 😍')">Y otro más</button>
+<button class="boton" onclick="mostrar('Gracias por existir, mi amorcito 💘')">Último… o no 👀</button>
+
+<p id="mensaje"></p>
+
+<script>
+    function mostrar(texto) {
+        const msg = document.getElementById("mensaje");
+        msg.innerHTML = texto;
+        msg.style.display = "block";
+        
+        // Crear corazones
+        for (let i = 0; i < 5; i++) {
+            let c = document.createElement("div");
+            c.className = "corazon";
+            c.innerHTML = "❤️";
+            c.style.setProperty("--pos", Math.random());
+            document.body.appendChild(c);
+            setTimeout(() => c.remove(), 4000);
+        }
+    }
+</script>
+
+</body>
+</html>
